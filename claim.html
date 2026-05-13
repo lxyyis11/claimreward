@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Claim</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background:
+                radial-gradient(circle at top left, #1e293b 0%, transparent 30%),
+                radial-gradient(circle at bottom right, #1e293b 0%, transparent 30%),
+                #050816;
+            min-height: 100vh;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 35px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .35);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, .15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, .25);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .desc {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group select {
+            background-color: #050816;
+            color: #fff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: white;
+            font-size: 15px;
+            transition: .3s;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, .15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 17px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .info-box {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .06);
+            padding: 20px;
+            border-radius: 18px;
+        }
+
+        .info-box h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .info-box ul {
+            padding-left: 18px;
+            color: #94a3b8;
+            line-height: 1.9;
+        }
+
+        @media(max-width:768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+            <h1>
+                Claim Reward
+                <span style="color: #d3d3d3;" id="campaignBadge">
+                    Campaign
+                </span>
+            </h1>
+
+            <p class="desc">    
+                Isi data di bawah dengan benar. Pastikan link postingan dan jumlah views valid agar claim dapat diproses
+                admin.
+            </p>
+
+            <form id="claimForm">
+
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label>Username Sosial Media</label>
+                    <input type="text" placeholder="@username">
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="text" placeholder="08xxxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label>Views Tertinggi</label>
+
+                    <select>
+                        <option value="">-- Pilih --</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Instagram">Instagram</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nominal Views Tertinggi</label>
+                    <input type="number" placeholder="Contoh: 100000">
+                </div>
+
+                <div class="form-group">
+                    <label>Link Postingan TikTok</label>
+
+                    <textarea placeholder="Contoh:https://tiktok.com/..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Link Postingan Instagram</label>
+
+                    <textarea placeholder="Contoh:https://instagram.com/..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>BCA / Dana</label>
+
+                    <textarea placeholder="Contoh:
+BCA - 1234567890
+Atas Nama: Rafly"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Link Screen Record</label>
+
+                    <textarea placeholder="Masukkan link Google Drive screen record di sini..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Claim
+                </button>
+
+            </form>
+
+            <div class="info-box">
+                <h3>Perhatian</h3>
+
+                <ul>
+                    <li>Pastikan views yang dikirim valid.</li>
+                    <li>Claim akan direview admin terlebih dahulu.</li>
+                    <li>Data palsu dapat menyebabkan claim ditolak.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const campaign = params.get("campaign");
+
+    const badge = document.getElementById("campaignBadge");
+
+    if (campaign) {
+        badge.textContent = campaign + " Campaign";
+    }
+</script>
+
+
+</body>
+
+</html>

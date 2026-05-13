@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Reward</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(168, 85, 247, 0.25), transparent 25%),
+                radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.25), transparent 30%),
+                #050816;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 720px;
+            position: relative;
+        }
+
+        .top-line {
+            height: 8px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(90deg, #050816, #0f172a, #e2e8f0);
+            box-shadow: 0 0 25px rgba(139, 92, 246, .7);
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border-radius: 0 0 28px 28px;
+            padding: 45px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .45),
+                0 0 40px rgba(59, 130, 246, .08);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(59, 130, 246, .12);
+            border: 1px solid rgba(59, 130, 246, .2);
+            color: #60a5fa;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+
+        p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .field {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        select {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: white;
+            outline: none;
+            font-size: 15px;
+            transition: .3s ease;
+        }
+
+        select:focus {
+            border-color: #e2e8f0;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, .15);
+        }
+
+        option {
+            background: #0f172a;
+            color: white;
+        }
+
+        .continue-btn {
+            width: 100%;
+            border: none;
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #0f172a, #0f172a, #817b7e);
+            transition: .35s ease;
+            box-shadow: 0 10px 30px rgba(142, 139, 146, 0.35);
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            opacity: .95;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #64748b;
+            text-align: center; 
+        }
+
+        @media(max-width:768px) {
+            .card {
+                padding: 30px 24px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow"></div>
+
+    <div class="form-wrapper">
+
+        <div class="top-line"></div>
+
+        <div class="card">
+
+            <h1>
+                 PusatKlip X Gudang Clip <br> Claim Rewards
+            </h1>
+
+            <p>
+                Pilih campaign yang ingin kamu claim lalu lanjutkan ke halaman submit reward.
+                Pastikan campaign yang dipilih sesuai dengan postingan yang ingin kamu kirim.
+            </p>
+
+            <form id="campaignForm">
+
+                <div class="field">
+                    <label>Pilih Campaign</label>
+
+                    <select id="campaignSelect" required>
+                        <option value="">-- Pilih Campaign --</option>
+                        <option value="ATTA">Campaign ATTA</option>
+                        <option value="ELOICOCO">Campaign ELOICOCO</option>
+                        <option value="NARKO">Campaign NARKO</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="continue-btn">
+                    Lanjutkan Claim
+                </button>
+
+            </form>
+
+            <div class="footer-note">
+                Sistem reward akan direview manual oleh admin sebelum claim di-ACC.
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('campaignForm');
+        const select = document.getElementById('campaignSelect');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const campaign = select.value;
+
+            if (!campaign) {
+                alert('Pilih campaign terlebih dahulu');
+                return;
+            }
+
+            window.location.href = `claim.html?campaign=${campaign}`;
+        });
+    </script>
+
+</body>
+
+</html>
